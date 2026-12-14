@@ -1,6 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.boltwiki/boltwiki-mcp",
+  "title": "BoltWiki Automotive Diagnostics",
   "description": "Free read-only automotive diagnostics MCP: 69 verified shop test procedures with pass/fail thresholds, 3,676 North American vehicle recall/TSB profiles, 6,640+ troubleshooting guides, and 350 interactive 3D assembly links.",
   "repository": {
     "url": "https://github.com/boltwiki/boltwiki-mcp",

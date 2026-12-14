@@ -1,6 +1,7 @@
 {
   "name": "boltwiki-mcp",
   "version": "1.0.0",
+  "mcpName": "io.github.boltwiki/boltwiki-mcp",
   "description": "Free read-only MCP server for automotive troubleshooting: 69 verified shop diagnostic tests (exact pass/fail thresholds), 3,676 North American vehicle recall/TSB profiles, 1,083 physical car parts, 6,640+ symptom guides, and 350 interactive 3D assembly references from BoltWiki.",
   "type": "module",
   "main": "src/index.js",
