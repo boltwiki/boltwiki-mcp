@@ -1,0 +1,50 @@
+{
+  "name": "boltwiki-mcp",
+  "version": "1.0.0",
+  "description": "Free read-only MCP server for automotive troubleshooting: 69 verified shop diagnostic tests (exact pass/fail thresholds), 3,676 North American vehicle recall/TSB profiles, 1,083 physical car parts, 6,640+ symptom guides, and 350 interactive 3D assembly references from BoltWiki.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "boltwiki-mcp": "src/index.js"
+  },
+  "files": [
+    "src/",
+    "data/boltwiki-index.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/index.js",
+    "build:data": "node scripts/build-index.mjs",
+    "test": "node scripts/smoke-test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "automotive",
+    "car-repair",
+    "obd2",
+    "diagnostics",
+    "tsb",
+    "nhtsa",
+    "recalls",
+    "boltwiki"
+  ],
+  "author": "BoltWiki <contact@boltwiki.com>",
+  "license": "MIT",
+  "homepage": "https://www.boltwiki.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/boltwiki/boltwiki-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/boltwiki/boltwiki-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.2"
+  }
+}
