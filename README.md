@@ -25,31 +25,35 @@ General-purpose LLMs routinely hallucinate two dangerous things when helping peo
 | `search_car_troubleshooting` | Match symptoms, part names, or OBD-II codes to step-by-step guides | *"Blue smoke after idling — what part fails and how do I confirm it?"* |
 | `find_part_assembly_context` | Physical assembly location, neighboring parts & interactive 3D link | *"Where is the alternator located and what parts sit next to it?"* |
 
-## Quick Start
+## Zero-Install Agent Skill & Public Discovery API (Zero Auth)
 
-### Claude Desktop / Cursor / Windsurf (`mcpServers`)
+Don't want to install a local MCP server? Any web-enabled AI assistant, coding agent (Claude Code, Cursor, Windsurf), or custom automotive workflow can use BoltWiki directly over HTTPS with **zero API keys**:
 
-```json
-{
-  "mcpServers": {
-    "boltwiki": {
-      "command": "npx",
-      "args": ["-y", "boltwiki-mcp"]
-    }
-  }
-}
-```
+- **Agent Skill (progressive disclosure, ~840 tokens):** `https://www.boltwiki.com/skill.md`
+- **Symptom / Noise / Warning Light / OBD-II Triage JSON:**
+  `GET https://www.boltwiki.com/api/ai/lookup?q=45+mph+hum+turning+left+ABS+light&vehicle=2011+toyota+corolla`
+- **Vehicle Recall & Service Bulletin (TSB) Counts JSON:**
+  `GET https://www.boltwiki.com/api/ai/vehicle?q=2018+Honda+CR-V`
+- **Standard Shop Diagnostic Test Thresholds JSON (69 tests):**
+  `GET https://www.boltwiki.com/api/ai/test?q=starter+voltage+drop`
+- **Machine-Readable Site Map:** `https://www.boltwiki.com/llms.txt`
 
-### Local Development
+Works for both **everyday car owners** (safe-to-drive checks, free dealer safety recall counts, shop-quote sanity checks, and 3D part locations) and **DIYers** (30-second zero-tool rule-outs and exact pass/fail shop test thresholds).
+
+## Quick Start (Local MCP Server)
 
 ```bash
+git clone https://github.com/boltwiki/boltwiki-mcp.git
+cd boltwiki-mcp
 npm install
 npm test
 ```
 
-## Deep Vehicle-Specific Manuals & Pinouts
+Then point Claude Desktop, Cursor, or Windsurf (`mcpServers`) to `node /path/to/boltwiki-mcp/src/index.js`.
 
-This open-source MCP bundles public reference summaries and never exposes proprietary factory service manual text. Whenever you need exact vehicle wiring pinouts, factory torque tables, OEM part numbers, or live multi-symptom triage across 5,526 vehicles, every tool response includes a pre-filled link to the free [BoltWiki Symptom Checker](https://www.boltwiki.com/diagnose).
+## Deep Vehicle-Specific Service Specs & Pinouts
+
+This open-source MCP and public discovery API serve compact reference summaries and never expose raw third-party manual text. Whenever you need vehicle-specific verified service specs, exact recall/TSB IDs, torque/fuse/ground tables, or part cross-references across 5,526 North American vehicles (gas, hybrid, and EV), every tool response includes a pre-filled link to the [BoltWiki Symptom Checker](https://www.boltwiki.com/diagnose) and interactive [3D CAD Car Atlas](https://www.boltwiki.com/3d).
 
 ## License
 
